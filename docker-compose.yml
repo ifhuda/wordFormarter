@@ -1,0 +1,21 @@
+# Single service: UI + DOCX engine + HTTP API in one Next.js server.
+# The DOCX engine is TypeScript, so no separate Python backend is needed.
+services:
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_MAX_UPLOAD_MB: ${NEXT_PUBLIC_MAX_UPLOAD_MB:-25}
+        NEXT_PUBLIC_MAX_BATCH_FILES: ${NEXT_PUBLIC_MAX_BATCH_FILES:-20}
+    image: smart-word-formatter:latest
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      API_MAX_UPLOAD_MB: ${API_MAX_UPLOAD_MB:-25}
+      API_KEY: ${API_KEY:-}
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

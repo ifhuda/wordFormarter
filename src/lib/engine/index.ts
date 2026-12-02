@@ -1,0 +1,11 @@
+export * from "./types";
+export * from "./template/types";
+export * from "./template/units";
+export * from "./template/presets";
+export { parseDocx } from "./parser/parse";
+export { detectStructure, similarParagraphs } from "./detection/detect";
+export { inspectDocument, autoFixPlan, fixHierarchy, type Issue, type IssueType } from "./analysis/inspect";
+export { applyFormatting, IntegrityError, type ApplyReport, type IntegrityCheck } from "./formatter/apply";
+export { DocxError } from "./ooxml/package";
+export { precheckFile, formatBytes, MAX_FILE_BYTES, MAX_BATCH_FILES, DOCX_MIME } from "./validate";
+export { validateTemplate, TEMPLATE_SCHEMA_VERSION } from "./template/schema";
